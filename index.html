@@ -1,0 +1,2460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#234d3a">
+
+<title>Good Vibes Restro — Chanauli, Chitwan</title>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<!-- AOS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+<style>
+/* =====================================================
+   TOKENS
+===================================================== */
+:root{
+    --ink:#182720;
+    --forest:#234d3a;
+    --forest-2:#1c3d2f;
+    --mustard:#eaa53f;
+    --mustard-2:#f4c069;
+    --coral:#e8603f;
+    --paper:#faf1de;
+    --paper-2:#fffaf0;
+    --ink-soft:#5a6a5f;
+    --cream:#fdf6e8;
+    --line:#e3d6b8;
+
+    --display:"Unbounded",sans-serif;
+    --body:"Plus Jakarta Sans",sans-serif;
+    --mono:"Space Mono",monospace;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:var(--body);
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.6;
+    overflow-x:hidden;
+}
+
+img{
+    display:block;
+    width:100%;
+}
+
+a{
+    color:inherit;
+    text-decoration:none;
+}
+
+button{
+    font:inherit;
+}
+
+.container{
+    width:min(1180px,92%);
+    margin:auto;
+}
+
+.display{
+    font-family:var(--display);
+}
+
+.mono{
+    font-family:var(--mono);
+}
+
+.eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    font-weight:700;
+}
+
+.eyebrow:before{
+    content:"";
+    width:22px;
+    height:2px;
+    background:currentColor;
+}
+
+/* =====================================================
+   NAV
+===================================================== */
+.nav{
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    z-index:1000;
+    height:84px;
+    display:flex;
+    align-items:center;
+    transition:.3s ease;
+}
+
+.nav.scrolled{
+    height:70px;
+    background:rgba(250,241,222,.92);
+    backdrop-filter:blur(14px);
+    box-shadow:0 8px 30px rgba(24,39,32,.08);
+}
+
+.nav-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo img{
+    width:46px;
+    height:46px;
+    object-fit:cover;
+    border-radius:50%;
+    border:2px solid var(--ink);
+}
+
+.logo-text{
+    line-height:1.05;
+}
+
+.logo-text strong{
+    display:block;
+    font-family:var(--display);
+    font-size:16px;
+    font-weight:700;
+    letter-spacing:-.3px;
+}
+
+.logo-text span{
+    display:block;
+    margin-top:5px;
+    font-family:var(--mono);
+    font-size:9px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--coral);
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:30px;
+    list-style:none;
+}
+
+.nav-links a:not(.call-btn){
+    position:relative;
+    font-size:13px;
+    font-weight:700;
+    color:var(--ink);
+    transition:.25s;
+    padding-bottom:3px;
+}
+
+.nav-links a:not(.call-btn):after{
+    content:"";
+    position:absolute;
+    left:0;
+    right:100%;
+    bottom:0;
+    height:2px;
+    background:var(--coral);
+    transition:.3s ease;
+}
+
+.nav-links a:not(.call-btn):hover:after{
+    right:0;
+}
+
+.call-btn{
+    padding:11px 20px;
+    background:var(--ink);
+    color:var(--cream)!important;
+    border-radius:100px;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.3px;
+    transition:.3s ease;
+    display:inline-block;
+}
+
+.call-btn:hover{
+    background:var(--coral);
+    transform:translateY(-2px) rotate(-1deg);
+}
+
+.menu-btn{
+    display:none;
+    border:0;
+    background:none;
+    font-size:22px;
+    cursor:pointer;
+    color:var(--ink);
+}
+
+/* =====================================================
+   HERO
+===================================================== */
+.hero{
+    position:relative;
+    min-height:100vh;
+    padding-top:150px;
+    padding-bottom:70px;
+    display:flex;
+    align-items:center;
+    background:
+        linear-gradient(100deg,var(--paper) 0%,var(--paper) 54%,var(--forest) 54%,var(--forest) 100%);
+    overflow:hidden;
+}
+
+.hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+    align-items:center;
+    gap:40px;
+    position:relative;
+    z-index:2;
+}
+
+.hero-content{
+    padding-right:10px;
+}
+
+.hero .eyebrow{
+    color:var(--coral);
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-family:var(--display);
+    font-size:clamp(42px,5.6vw,74px);
+    line-height:1.0;
+    font-weight:800;
+    letter-spacing:-1.5px;
+    color:var(--ink);
+}
+
+.hero h1 .pop{
+    color:var(--coral);
+    -webkit-text-stroke:1.5px var(--ink);
+}
+
+.hero-description{
+    max-width:430px;
+    color:var(--ink-soft);
+    font-size:15px;
+    line-height:1.85;
+    margin-top:26px;
+    font-weight:500;
+}
+
+.hero-actions{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-top:34px;
+}
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    min-height:52px;
+    padding:0 26px;
+    border-radius:100px;
+    font-family:var(--display);
+    font-size:12.5px;
+    font-weight:600;
+    letter-spacing:.2px;
+    transition:.3s cubic-bezier(.34,1.56,.64,1);
+    border:2px solid transparent;
+}
+
+.btn-solid{
+    background:var(--coral);
+    color:var(--cream);
+    box-shadow:4px 4px 0 var(--ink);
+}
+
+.btn-solid:hover{
+    transform:translate(-2px,-2px);
+    box-shadow:6px 6px 0 var(--ink);
+}
+
+.btn-line{
+    border-color:var(--ink);
+    color:var(--ink);
+}
+
+.btn-line:hover{
+    background:var(--ink);
+    color:var(--cream);
+    transform:translateY(-2px);
+}
+
+.hero-image-wrap{
+    position:relative;
+    height:520px;
+}
+
+.hero-blob{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    border-radius:63% 37% 54% 46% / 46% 42% 58% 54%;
+    border:3px solid var(--ink);
+    transition:border-radius 1.2s ease;
+}
+
+.hero-image-wrap:hover .hero-blob{
+    border-radius:46% 54% 40% 60% / 55% 48% 52% 45%;
+}
+
+.hero-blob img{
+    height:100%;
+    object-fit:cover;
+}
+
+.stamp{
+    position:absolute;
+    top:-18px;
+    right:-14px;
+    width:130px;
+    height:130px;
+    background:var(--mustard);
+    border:2px dashed var(--ink);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    transform:rotate(-11deg);
+    z-index:3;
+    animation:spin-slow 18s linear infinite;
+}
+
+@keyframes spin-slow{
+    from{transform:rotate(-11deg);}
+    to{transform:rotate(349deg);}
+}
+
+.stamp span{
+    font-family:var(--mono);
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    line-height:1.5;
+}
+
+.hero-tag{
+    position:absolute;
+    left:-16px;
+    bottom:20px;
+    background:var(--cream);
+    border:2px solid var(--ink);
+    padding:14px 20px;
+    box-shadow:5px 5px 0 var(--ink);
+    z-index:3;
+}
+
+.hero-tag small{
+    display:block;
+    font-family:var(--mono);
+    font-size:9px;
+    letter-spacing:1.5px;
+    color:var(--coral);
+    text-transform:uppercase;
+    font-weight:700;
+}
+
+.hero-tag strong{
+    display:block;
+    margin-top:4px;
+    font-family:var(--display);
+    font-size:16px;
+    color:var(--ink);
+}
+
+/* =====================================================
+   MARQUEE
+===================================================== */
+.marquee{
+    background:var(--ink);
+    color:var(--cream);
+    padding:16px 0;
+    overflow:hidden;
+    white-space:nowrap;
+    border-top:2px solid var(--ink);
+    border-bottom:2px solid var(--ink);
+}
+
+.marquee-track{
+    display:inline-flex;
+    animation:scroll-left 28s linear infinite;
+}
+
+.marquee-track span{
+    font-family:var(--display);
+    font-size:16px;
+    font-weight:700;
+    letter-spacing:.5px;
+    padding:0 22px;
+    display:inline-flex;
+    align-items:center;
+    gap:22px;
+    text-transform:uppercase;
+}
+
+.marquee-track span:after{
+    content:"✦";
+    color:var(--mustard);
+    font-size:12px;
+}
+
+@keyframes scroll-left{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+}
+
+/* =====================================================
+   INTRO
+===================================================== */
+.intro{
+    padding:90px 0 70px;
+}
+
+.intro-content{
+    max-width:760px;
+    margin:auto;
+    text-align:center;
+}
+
+.intro .eyebrow{
+    color:var(--coral);
+    justify-content:center;
+    display:inline-flex;
+}
+
+.intro h2{
+    font-family:var(--display);
+    font-size:clamp(30px,4.2vw,50px);
+    line-height:1.25;
+    margin-top:16px;
+    font-weight:700;
+    color:var(--ink);
+    letter-spacing:-1px;
+}
+
+.intro p{
+    max-width:600px;
+    margin:20px auto 0;
+    color:var(--ink-soft);
+    font-size:14.5px;
+    font-weight:500;
+}
+
+/* =====================================================
+   ABOUT
+===================================================== */
+.about{
+    padding:60px 0 110px;
+}
+
+.about-grid{
+    display:grid;
+    grid-template-columns:.9fr 1.1fr;
+    gap:70px;
+    align-items:center;
+}
+
+.about-image{
+    position:relative;
+    height:480px;
+}
+
+.about-image .frame{
+    position:absolute;
+    inset:16px -16px -16px 16px;
+    border:3px solid var(--ink);
+    z-index:1;
+}
+
+.about-image .pic{
+    position:relative;
+    height:100%;
+    overflow:hidden;
+    border:3px solid var(--ink);
+    z-index:2;
+}
+
+.about-image img{
+    height:100%;
+    object-fit:cover;
+    transition:transform .7s ease;
+}
+
+.about-image:hover img{
+    transform:scale(1.04);
+}
+
+.about-content{
+    max-width:520px;
+}
+
+.about-content .eyebrow{
+    color:var(--coral);
+}
+
+.about-content h2{
+    font-family:var(--display);
+    font-size:clamp(32px,3.6vw,46px);
+    line-height:1.15;
+    font-weight:700;
+    margin:16px 0 20px;
+    letter-spacing:-1px;
+}
+
+.about-content p{
+    color:var(--ink-soft);
+    font-size:14.5px;
+    line-height:1.9;
+    margin-bottom:14px;
+    font-weight:500;
+}
+
+.about-link{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-top:16px;
+    font-family:var(--display);
+    color:var(--ink);
+    font-size:12.5px;
+    font-weight:600;
+    background:var(--mustard-2);
+    padding:12px 20px;
+    border-radius:100px;
+    border:2px solid var(--ink);
+    transition:.3s;
+}
+
+.about-link:hover{
+    background:var(--coral);
+    color:var(--cream);
+    transform:translateX(4px);
+}
+
+/* =====================================================
+   MENU — "ORDER CHIT" RECEIPT STYLE
+===================================================== */
+.menu-section{
+    background:var(--forest);
+    padding:100px 0;
+    position:relative;
+}
+
+.menu-header{
+    text-align:center;
+    margin-bottom:55px;
+}
+
+.menu-header .eyebrow{
+    color:var(--mustard-2);
+    justify-content:center;
+    display:inline-flex;
+}
+
+.menu-header h2{
+    font-family:var(--display);
+    font-size:clamp(34px,4.4vw,54px);
+    line-height:1.1;
+    font-weight:700;
+    margin-top:14px;
+    color:var(--cream);
+    letter-spacing:-1px;
+}
+
+.menu-header p{
+    max-width:420px;
+    margin:16px auto 0;
+    color:#c7d6cc;
+    font-size:13.5px;
+    font-weight:500;
+}
+
+.receipt{
+    max-width:640px;
+    margin:auto;
+    background:var(--paper-2);
+    padding:50px 44px 40px;
+    position:relative;
+    box-shadow:0 30px 60px rgba(0,0,0,.35);
+    -webkit-mask-image:
+        radial-gradient(circle 8px at 16px 0, transparent 8px, black 8.5px),
+        radial-gradient(circle 8px at calc(100% - 16px) 0, transparent 8px, black 8.5px),
+        radial-gradient(circle 8px at 16px 100%, transparent 8px, black 8.5px),
+        radial-gradient(circle 8px at calc(100% - 16px) 100%, transparent 8px, black 8.5px);
+    -webkit-mask-size:50% 50%;
+    -webkit-mask-position:top left,top right,bottom left,bottom right;
+    -webkit-mask-repeat:no-repeat;
+    mask-image:
+        radial-gradient(circle 8px at 16px 0, transparent 8px, black 8.5px),
+        radial-gradient(circle 8px at calc(100% - 16px) 0, transparent 8px, black 8.5px),
+        radial-gradient(circle 8px at 16px 100%, transparent 8px, black 8.5px),
+        radial-gradient(circle 8px at calc(100% - 16px) 100%, transparent 8px, black 8.5px);
+    mask-size:50% 50%;
+    mask-position:top left,top right,bottom left,bottom right;
+    mask-repeat:no-repeat;
+}
+
+.receipt-top{
+    text-align:center;
+    border-bottom:2px dashed var(--ink);
+    padding-bottom:20px;
+    margin-bottom:20px;
+}
+
+.receipt-top strong{
+    font-family:var(--display);
+    font-size:20px;
+    display:block;
+}
+
+.receipt-top span{
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--coral);
+    display:block;
+    margin-top:6px;
+}
+
+.menu-category{
+    margin-bottom:26px;
+}
+
+.menu-category h3{
+    font-family:var(--mono);
+    font-size:11.5px;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    color:var(--coral);
+    margin-bottom:10px;
+    font-weight:700;
+}
+
+.menu-item{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    padding:8px 0;
+    font-family:var(--mono);
+}
+
+.menu-item-name{
+    font-size:13.5px;
+    font-weight:700;
+    color:var(--ink);
+}
+
+.menu-dots{
+    flex:1;
+    border-bottom:1px dotted #b9ac8c;
+    transform:translateY(-3px);
+}
+
+.menu-price{
+    font-size:13px;
+    font-weight:700;
+    color:var(--ink);
+}
+
+.receipt-bottom{
+    text-align:center;
+    border-top:2px dashed var(--ink);
+    margin-top:10px;
+    padding-top:20px;
+}
+
+.receipt-bottom strong{
+    font-family:var(--display);
+    font-size:15px;
+    letter-spacing:-.3px;
+}
+
+.receipt-bottom span{
+    display:block;
+    margin-top:6px;
+    font-family:var(--mono);
+    font-size:10px;
+    color:var(--ink-soft);
+    letter-spacing:.5px;
+}
+
+/* =====================================================
+   GALLERY — FRAMES ON DESKTOP & CAROUSEL ON MOBILE
+===================================================== */
+.gallery{
+    position:relative;
+    padding:112px 0 125px;
+    overflow:hidden;
+    background:var(--paper-2);
+}
+
+.gallery:before{
+    content:"";
+    position:absolute;
+    width:360px;
+    height:360px;
+    border:2px dashed rgba(35,77,58,.15);
+    border-radius:50%;
+    right:-160px;
+    top:80px;
+    pointer-events:none;
+}
+
+.gallery-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:24px;
+    margin-bottom:46px;
+}
+
+.gallery-header .eyebrow{
+    color:var(--coral);
+}
+
+.gallery-header h2{
+    font-family:var(--display);
+    font-size:clamp(32px,4.5vw,54px);
+    line-height:1.12;
+    margin-top:12px;
+    letter-spacing:-1.5px;
+}
+
+.gallery-header p{
+    max-width:340px;
+    color:var(--ink-soft);
+    font-size:13.5px;
+    font-weight:500;
+}
+
+.gallery-note{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:-22px 0 34px;
+    color:var(--ink-soft);
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
+}
+
+.gallery-note:before{
+    content:"";
+    width:28px;
+    height:2px;
+    background:var(--coral);
+}
+
+.gallery-track{
+    display:grid;
+    grid-template-columns:repeat(12,minmax(0,1fr));
+    gap:26px;
+    align-items:start;
+}
+
+.gallery-card{
+    position:relative;
+    background:var(--cream);
+    border:2.5px solid var(--ink);
+    padding:12px 12px 42px;
+    box-shadow:6px 6px 0 var(--ink);
+    cursor:zoom-in;
+    text-align:left;
+    transition:transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .35s ease;
+}
+
+.gallery-card:nth-child(1){grid-column:span 5; transform:rotate(-1.2deg);}
+.gallery-card:nth-child(2){grid-column:span 4; transform:rotate(1deg); margin-top:18px;}
+.gallery-card:nth-child(3){grid-column:span 3; transform:rotate(-1.5deg);}
+.gallery-card:nth-child(4){grid-column:span 4; transform:rotate(1.2deg);}
+.gallery-card:nth-child(5){grid-column:span 4; transform:rotate(-0.8deg); margin-top:-14px;}
+.gallery-card:nth-child(6){grid-column:span 4; transform:rotate(1.4deg);}
+.gallery-card:nth-child(7){grid-column:span 4; transform:rotate(-1deg);}
+.gallery-card:nth-child(8){grid-column:span 4; transform:rotate(0.8deg); margin-top:12px;}
+.gallery-card:nth-child(9){grid-column:span 4; transform:rotate(-1.3deg);}
+
+.gallery-card:before{
+    content:"";
+    position:absolute;
+    top:-10px;
+    left:50%;
+    transform:translateX(-50%) rotate(-2deg);
+    width:54px;
+    height:18px;
+    background:rgba(234,165,63,.85);
+    border:1.5px solid var(--ink);
+    z-index:3;
+}
+
+.gallery-card:nth-child(even):before{
+    background:rgba(232,96,63,.82);
+    transform:translateX(-50%) rotate(2deg);
+}
+
+.gallery-card:hover{
+    transform:translateY(-6px) rotate(0deg) scale(1.02);
+    box-shadow:10px 10px 0 var(--coral);
+    z-index:5;
+}
+
+.gallery-frame-img{
+    width:100%;
+    height:250px;
+    overflow:hidden;
+    border:2px solid var(--ink);
+    background:#e9dfca;
+}
+
+.gallery-card:nth-child(1) .gallery-frame-img{
+    height:290px;
+}
+
+.gallery-frame-img img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform .6s ease;
+}
+
+.gallery-card:hover .gallery-frame-img img{
+    transform:scale(1.07);
+}
+
+.gallery-frame-meta{
+    position:absolute;
+    left:14px;
+    right:14px;
+    bottom:10px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    font-family:var(--mono);
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:1px;
+    color:var(--ink);
+    text-transform:uppercase;
+}
+
+.gallery-expand-icon{
+    display:grid;
+    place-items:center;
+    width:24px;
+    height:24px;
+    border:1.5px solid var(--ink);
+    border-radius:50%;
+    background:var(--mustard-2);
+    font-size:13px;
+    transition:transform .3s, background .3s;
+}
+
+.gallery-card:hover .gallery-expand-icon{
+    background:var(--coral);
+    color:var(--cream);
+    transform:rotate(45deg);
+}
+
+.gallery-carousel-controls{
+    display:none;
+}
+
+.gallery-footer{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+    margin-top:40px;
+    padding-top:20px;
+    border-top:2px dashed var(--line);
+}
+
+.gallery-footer p{
+    color:var(--ink-soft);
+    font-size:12.5px;
+    font-weight:500;
+}
+
+.gallery-count{
+    color:var(--forest);
+    font-family:var(--mono);
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:1px;
+    white-space:nowrap;
+}
+
+/* Gallery Lightbox */
+.gallery-lightbox{
+    position:fixed;
+    inset:0;
+    z-index:2000;
+    display:grid;
+    place-items:center;
+    padding:28px;
+    background:rgba(12,22,17,.94);
+    opacity:0;
+    visibility:hidden;
+    transition:opacity .25s,visibility .25s;
+}
+
+.gallery-lightbox.open{
+    opacity:1;
+    visibility:visible;
+}
+
+.lightbox-image-wrap{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:min(100%,950px);
+    height:min(76vh,700px);
+    background:var(--cream);
+    padding:12px;
+    border:3px solid var(--ink);
+    box-shadow:8px 8px 0 var(--mustard);
+}
+
+.lightbox-image-wrap img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    background:var(--ink);
+}
+
+.lightbox-close{
+    position:absolute;
+    top:22px;
+    right:24px;
+    width:44px;
+    height:44px;
+    border:2px solid var(--ink);
+    border-radius:50%;
+    background:var(--mustard);
+    color:var(--ink);
+    font-size:24px;
+    font-weight:700;
+    cursor:pointer;
+    z-index:10;
+}
+
+.lightbox-caption{
+    position:absolute;
+    bottom:18px;
+    left:50%;
+    transform:translateX(-50%);
+    color:#fffaf0;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+
+@media(max-width:900px){
+    .gallery-card:nth-child(n){
+        grid-column:span 6;
+        margin-top:0;
+    }
+}
+
+@media(max-width:700px){
+    .gallery{
+        padding:76px 0 84px;
+    }
+    .gallery-header{
+        display:block;
+        margin-bottom:26px;
+    }
+    .gallery-header h2{
+        font-size:36px;
+    }
+    .gallery-header p{
+        margin-top:12px;
+        max-width:100%;
+    }
+    .gallery-note{
+        margin:0 0 22px;
+    }
+
+    .gallery-track{
+        display:flex;
+        overflow-x:auto;
+        scroll-snap-type:x mandatory;
+        scroll-behavior:smooth;
+        gap:18px;
+        padding:16px 6px 22px;
+        margin:0 -6px;
+        scrollbar-width:none;
+    }
+
+    .gallery-track::-webkit-scrollbar{
+        display:none;
+    }
+
+    .gallery-card:nth-child(n){
+        flex:0 0 84%;
+        max-width:84%;
+        scroll-snap-align:center;
+        transform:rotate(0deg);
+        margin-top:0;
+        padding:10px 10px 40px;
+        box-shadow:5px 5px 0 var(--ink);
+    }
+
+    .gallery-card:nth-child(n) .gallery-frame-img{
+        height:320px;
+    }
+
+    .gallery-card:hover{
+        transform:none;
+        box-shadow:5px 5px 0 var(--ink);
+    }
+
+    .gallery-carousel-controls{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:12px;
+        margin-top:14px;
+    }
+
+    .carousel-dots{
+        display:flex;
+        align-items:center;
+        gap:7px;
+        flex-wrap:wrap;
+    }
+
+    .carousel-dot{
+        width:9px;
+        height:9px;
+        border-radius:50%;
+        border:1.5px solid var(--ink);
+        background:transparent;
+        padding:0;
+        cursor:pointer;
+        transition:.25s ease;
+    }
+
+    .carousel-dot.active{
+        width:24px;
+        border-radius:10px;
+        background:var(--coral);
+    }
+
+    .carousel-arrows{
+        display:flex;
+        gap:10px;
+    }
+
+    .carousel-arrow{
+        width:40px;
+        height:40px;
+        border-radius:50%;
+        border:2px solid var(--ink);
+        background:var(--mustard);
+        color:var(--ink);
+        font-weight:700;
+        font-size:16px;
+        display:grid;
+        place-items:center;
+        cursor:pointer;
+        box-shadow:3px 3px 0 var(--ink);
+    }
+
+    .carousel-arrow:active{
+        transform:translate(2px,2px);
+        box-shadow:1px 1px 0 var(--ink);
+    }
+
+    .gallery-footer{
+        margin-top:26px;
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    .gallery-lightbox{
+        padding:14px;
+    }
+
+    .lightbox-image-wrap{
+        height:66vh;
+        padding:8px;
+    }
+}
+
+/* =====================================================
+   VISIT
+===================================================== */
+.visit{
+    padding:100px 0;
+    background:var(--ink);
+    color:var(--cream);
+    position:relative;
+    overflow:hidden;
+}
+
+.visit-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:70px;
+    align-items:center;
+    position:relative;
+    z-index:2;
+}
+
+.visit .eyebrow{
+    color:var(--mustard);
+}
+
+.visit h2{
+    font-family:var(--display);
+    font-size:clamp(36px,5vw,58px);
+    line-height:1.05;
+    font-weight:700;
+    margin-top:14px;
+    letter-spacing:-1.5px;
+}
+
+.visit h2 .pop{
+    color:var(--coral);
+}
+
+.visit-text{
+    color:#c9c2b4;
+    max-width:430px;
+    font-size:14px;
+    margin-top:20px;
+    line-height:1.85;
+    font-weight:500;
+}
+
+.visit-details{
+    margin-top:32px;
+}
+
+.detail{
+    display:flex;
+    gap:18px;
+    padding:16px 0;
+    border-bottom:1px solid rgba(253,246,232,.14);
+}
+
+.detail:first-child{
+    border-top:1px solid rgba(253,246,232,.14);
+}
+
+.detail-label{
+    width:80px;
+    flex:none;
+    font-family:var(--mono);
+    color:var(--mustard);
+    font-size:10px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    font-weight:700;
+}
+
+.detail-value{
+    color:#e5ded0;
+    font-size:13.5px;
+    font-weight:500;
+}
+
+.visit-right{
+    background:var(--forest);
+    border:2px solid var(--mustard);
+    padding:40px 34px;
+    position:relative;
+}
+
+.visit-right:before{
+    content:"✦";
+    position:absolute;
+    top:-16px;
+    left:30px;
+    width:32px;
+    height:32px;
+    background:var(--coral);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:14px;
+}
+
+.visit-right h3{
+    font-family:var(--display);
+    font-size:26px;
+    font-weight:700;
+    line-height:1.25;
+}
+
+.visit-right p{
+    color:#c7d6cc;
+    font-size:13.5px;
+    margin:14px 0 26px;
+    font-weight:500;
+}
+
+.visit-buttons{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.visit-buttons a{
+    padding:13px 22px;
+    font-family:var(--display);
+    font-size:11.5px;
+    font-weight:600;
+    border-radius:100px;
+    border:2px solid var(--cream);
+    transition:.3s;
+}
+
+.visit-buttons a:first-child{
+    background:var(--mustard);
+    color:var(--ink);
+    border-color:var(--mustard);
+}
+
+.visit-buttons a:hover{
+    transform:translateY(-3px);
+    background:var(--cream);
+    color:var(--ink);
+    border-color:var(--cream);
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+footer{
+    background:var(--forest-2);
+    color:var(--cream);
+    padding:34px 0;
+    border-top:3px solid var(--mustard);
+}
+
+.footer-inner{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+}
+
+.footer-logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.footer-logo img{
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid var(--cream);
+}
+
+.footer-logo strong{
+    font-family:var(--display);
+    font-size:14px;
+}
+
+.footer-copy{
+    font-family:var(--mono);
+    color:#9bab9f;
+    font-size:10px;
+}
+
+.footer-links{
+    display:flex;
+    gap:20px;
+}
+
+.footer-links a{
+    color:#c7d6cc;
+    font-size:11.5px;
+    font-weight:600;
+}
+
+.footer-links a:hover{
+    color:var(--mustard);
+}
+
+/* =====================================================
+   TOP BUTTON
+===================================================== */
+.top-btn{
+    position:fixed;
+    right:22px;
+    bottom:22px;
+    width:44px;
+    height:44px;
+    border:2px solid var(--ink);
+    border-radius:50%;
+    background:var(--mustard);
+    color:var(--ink);
+    font-weight:700;
+    cursor:pointer;
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(10px);
+    transition:.3s;
+    z-index:500;
+    box-shadow:3px 3px 0 var(--ink);
+}
+
+.top-btn.show{
+    opacity:1;
+    visibility:visible;
+    transform:none;
+}
+
+.top-btn:hover{
+    transform:translateY(-3px);
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+@media(max-width:900px){
+
+    .hero{
+        background:var(--paper);
+        padding-top:130px;
+    }
+
+    .hero-grid{
+        grid-template-columns:1fr;
+        gap:50px;
+    }
+
+    .hero-content{
+        text-align:center;
+        padding:0;
+    }
+
+    .hero .eyebrow{
+        justify-content:center;
+    }
+
+    .hero-description{
+        margin-left:auto;
+        margin-right:auto;
+    }
+
+    .hero-actions{
+        justify-content:center;
+    }
+
+    .hero-image-wrap{
+        height:420px;
+        max-width:420px;
+        margin:auto;
+    }
+
+    .about-grid{
+        grid-template-columns:1fr;
+        gap:50px;
+    }
+
+    .about-image{
+        height:420px;
+        max-width:440px;
+        margin:auto;
+    }
+
+    .about-content{
+        max-width:100%;
+        text-align:center;
+    }
+
+    .about-content .eyebrow{
+        justify-content:center;
+    }
+
+    .about-link{
+        margin-left:auto;
+        margin-right:auto;
+    }
+
+    .visit-grid{
+        grid-template-columns:1fr;
+        gap:50px;
+    }
+}
+
+@media(max-width:700px){
+
+    .nav{
+        height:70px;
+    }
+
+    .nav.scrolled{
+        height:62px;
+    }
+
+    .menu-btn{
+        display:block;
+    }
+
+    .nav-links{
+        position:absolute;
+        top:74px;
+        left:0;
+        right:0;
+        margin:auto;
+        width:92%;
+        background:var(--paper-2);
+        border:2px solid var(--ink);
+        box-shadow:5px 5px 0 var(--ink);
+        display:flex;
+        flex-direction:column;
+        align-items:stretch;
+        gap:0;
+        padding:12px;
+        opacity:0;
+        visibility:hidden;
+        transform:translateY(-10px);
+        transition:.25s;
+    }
+
+    .nav-links.open{
+        opacity:1;
+        visibility:visible;
+        transform:none;
+    }
+
+    .nav-links a:not(.call-btn){
+        display:block;
+        padding:14px 12px;
+    }
+
+    .call-btn{
+        text-align:center;
+        margin-top:6px;
+    }
+
+    .hero{
+        padding-top:110px;
+        padding-bottom:50px;
+    }
+
+    .hero h1{
+        font-size:44px;
+    }
+
+    .hero-image-wrap{
+        height:340px;
+    }
+
+    .stamp{
+        width:100px;
+        height:100px;
+    }
+
+    .intro{
+        padding:60px 0;
+    }
+
+    .about,
+    .menu-section,
+    .visit{
+        padding:70px 0;
+    }
+
+    .receipt{
+        padding:40px 24px 30px;
+    }
+
+    .footer-inner{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .footer-links{
+        order:-1;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+}
+
+@media(max-width:480px){
+
+    .container{
+        width:90%;
+    }
+
+    .logo-text strong{
+        font-size:14px;
+    }
+
+    .hero h1{
+        font-size:36px;
+        letter-spacing:-1px;
+    }
+
+    .hero-description{
+        font-size:13.5px;
+    }
+
+    .hero-actions{
+        flex-direction:column;
+        width:100%;
+    }
+
+    .hero-actions .btn{
+        width:100%;
+    }
+
+    .hero-image-wrap{
+        height:290px;
+    }
+
+    .about-image{
+        height:320px;
+    }
+
+    .visit-buttons{
+        flex-direction:column;
+    }
+
+    .visit-buttons a{
+        text-align:center;
+    }
+
+    .marquee-track span{
+        font-size:13px;
+        padding:0 14px;
+    }
+}
+
+/* Accessibility */
+@media(prefers-reduced-motion:reduce){
+    *,
+    *::before,
+    *::after{
+        animation:none!important;
+        transition:none!important;
+        scroll-behavior:auto!important;
+    }
+}
+
+*:focus-visible{
+    outline:3px solid var(--coral);
+    outline-offset:3px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="nav" id="nav">
+    <div class="container nav-inner">
+
+        <a href="#" class="logo">
+            <img src="images/logo.jpeg"
+                 alt="Good Vibes Restro Logo"
+                 onerror="this.style.display='none'">
+
+            <span class="logo-text">
+                <strong>Good Vibes</strong>
+                <span>Restro · Chanauli</span>
+            </span>
+        </a>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Menu">
+            ☰
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about">About</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#visit">Visit</a></li>
+            <li>
+                <a href="tel:+9779855012824" class="call-btn">
+                    Call Us
+                </a>
+            </li>
+        </ul>
+
+    </div>
+</nav>
+
+
+<!-- ================= HERO ================= -->
+
+<header class="hero">
+
+    <div class="container hero-grid">
+
+        <div class="hero-content" data-aos="fade-right">
+
+            <div class="eyebrow">
+                Chanauli · Chitwan
+            </div>
+
+            <h1>
+                Good food.<br>
+                <span class="pop">Good vibes.</span><br>
+                Great moments.
+            </h1>
+
+            <p class="hero-description">
+                A relaxed corner for delicious food, warm chiya,
+                refreshing drinks and the people you love.
+                Pull up a chair — welcome to Good Vibes Restro.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#menu" class="btn btn-solid">
+                    See the Menu
+                </a>
+
+                <a href="#visit" class="btn btn-line">
+                    Find Us
+                </a>
+            </div>
+
+        </div>
+
+
+        <div class="hero-image-wrap" data-aos="fade-left">
+
+            <div class="hero-blob">
+                <img src="images/WhatsApp Image 2026-08-26 at 8.50.44 AM.jpeg"
+                     alt="Good Vibes Restro">
+            </div>
+
+            <div class="stamp">
+                <span>✦ 100% Good<br>Vibes ✦</span>
+            </div>
+
+            <div class="hero-tag">
+                <small>Right now</small>
+                <strong>Eat · Chill · Enjoy</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- ================= MARQUEE ================= -->
+
+<div class="marquee">
+    <div class="marquee-track">
+        <span>Masala Chiya</span>
+        <span>Steam Momo</span>
+        <span>Jhol Momo</span>
+        <span>Cold Coffee</span>
+        <span>Chowmein</span>
+        <span>Virgin Mojito</span>
+        <span>Choco Brownie</span>
+        <span>Masala Chiya</span>
+        <span>Steam Momo</span>
+        <span>Jhol Momo</span>
+        <span>Cold Coffee</span>
+        <span>Chowmein</span>
+        <span>Virgin Mojito</span>
+        <span>Choco Brownie</span>
+    </div>
+</div>
+
+
+<!-- ================= INTRO ================= -->
+
+<section class="intro">
+
+    <div class="container intro-content" data-aos="fade-up">
+
+        <span class="eyebrow">
+            Welcome to Good Vibes
+        </span>
+
+        <h2>
+            Come hungry.<br>
+            Leave happy.
+        </h2>
+
+        <p>
+            From a quick cup of chiya to a long evening with friends,
+            Good Vibes Restro is made for simple food, relaxed moments
+            and good company.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section class="about" id="about">
+
+    <div class="container about-grid">
+
+        <div class="about-image" data-aos="fade-right">
+            <div class="frame"></div>
+            <div class="pic">
+                <img src="images/WhatsApp Image 2026-08-26 at 8.50.45 AM.jpeg"
+                     alt="Good Vibes Restro interior">
+            </div>
+        </div>
+
+        <div class="about-content" data-aos="fade-left">
+
+            <span class="eyebrow">
+                Our Story
+            </span>
+
+            <h2>
+                A little place<br>
+                with a lot of vibe.
+            </h2>
+
+            <p>
+                Good Vibes Restro is a comfortable corner in Chanauli
+                where good food meets good company.
+            </p>
+
+            <p>
+                Whether you're meeting friends, spending time with
+                family or simply taking a break from the day,
+                there's always a seat waiting for you.
+            </p>
+
+            <a href="#gallery" class="about-link">
+                Explore our space →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MENU ================= -->
+
+<section class="menu-section" id="menu">
+
+    <div class="container">
+
+        <div class="menu-header" data-aos="fade-up">
+
+            <span class="eyebrow">
+                From our kitchen
+            </span>
+
+            <h2>
+                Order Chit
+            </h2>
+
+            <p>
+                Familiar favourites, freshly prepared and made
+                for sharing, relaxing and enjoying.
+            </p>
+
+        </div>
+
+
+        <div class="receipt" data-aos="zoom-in">
+
+            <div class="receipt-top">
+                <strong>Good Vibes Restro</strong>
+                <span>Chanauli, Chitwan · No. 001</span>
+            </div>
+
+            <!-- Coffee -->
+
+            <div class="menu-category">
+
+                <h3>Chiya & Coffee</h3>
+
+                <div class="menu-item">
+                    <span class="menu-item-name">Masala Chiya</span>
+                    <span class="menu-dots"></span>
+                    <span class="menu-price">Rs 60</span>
+                </div>
+
+                <div class="menu-item">
+                    <span class="menu-item-name">Black Coffee</span>
+                    <span class="menu-dots"></span>
+                    <span class="menu-price">Rs 90</span>
+                </div>
+
+                <div class="menu-item">
+                    <span class="menu-item-name">Cappuccino</span>
+                    <span class="menu-dots"></span>
+                    <span class="menu-price">Rs 150</span>
+                </div>
+
+                <div class="menu-item">
+                    <span class="menu-item-name">Cold Coffee</span>
+                    <span class="menu-dots"></span>
+                    <span class="menu-price">Rs 180</span>
+                </div>
+
+                <div class="menu-item">
+                    <span class="menu-item-name">Hot Chocolate</span>
+                    <span class="menu-dots"></span>
+                    <span class="menu-price">Rs 170</span>
+                </div>
+
+            </div>
+
+
+            <!-- Momo -->
+
+            <div class="menu-category">
+
+                <h3>Momo Corner</h3>
+
+                <div class="menu-item">
+                    <span class="menu-item-name">Steam Veg Momo</span>
+                    <span class="menu-dots"></span>
+                    <span class="menu-price">Rs 150</span>
+                </div>
+
+                <div class="menu-item">
+                    <span class="menu-item-name">Chicken Momo</span>
+                    <span class="menu-dots"></span>
+                    <span class="menu-price">Rs 180</span>
+                </div>
+
+                <div class="menu-item">
+                    <span class="menu-item-name">Jhol Momo</span>
+                    <span class="menu-dots"></span>
+                    <span class="menu-price">Rs 170</span>
+                </div>
+
+                <div class="menu-item">
+                    <span class="menu-item-name">Fried Momo</span>
+                    <span class="menu-dots"></span>
+                    <span class="menu-price">Rs 190</span>
+                </div>
+
+            </div>
+
+
+            <!-- Snacks -->
+
+            <div class="menu-category">
+
+                <h3>Bites & Snacks</h3>
+
+                <div class="menu-item">
+                    <span class="menu-item-name">Chowmein</span>
+                    <span class="menu-dots"></span>
+                    <span class="menu-price">Rs 160</span>
+                </div>
+
+                <div class="menu-item">
+                    <span class="menu-item-name">Club Sandwich</span>
+                    <span class="menu-dots"></span>
+                    <span class="menu-price">Rs 140</span>
+                </div>
+
+                <div class="menu-item">
+                    <span class="menu-item-name">French Fries</span>
+                    <span class="menu-dots"></span>
+                    <span class="menu-price">Rs 130</span>
+                </div>
+
+                <div class="menu-item">
+                    <span class="menu-item-name">Small Pizza</span>
+                    <span class="menu-dots"></span>
+                    <span class="menu-price">Rs 250</span>
+                </div>
+
+            </div>
+
+
+            <!-- Drinks -->
+
+            <div class="menu-category">
+
+                <h3>Chill Drinks</h3>
+
+                <div class="menu-item">
+                    <span class="menu-item-name">Sweet Lassi</span>
+                    <span class="menu-dots"></span>
+                    <span class="menu-price">Rs 120</span>
+                </div>
+
+                <div class="menu-item">
+                    <span class="menu-item-name">Lime Soda</span>
+                    <span class="menu-dots"></span>
+                    <span class="menu-price">Rs 90</span>
+                </div>
+
+                <div class="menu-item">
+                    <span class="menu-item-name">Virgin Mojito</span>
+                    <span class="menu-dots"></span>
+                    <span class="menu-price">Rs 160</span>
+                </div>
+
+                <div class="menu-item">
+                    <span class="menu-item-name">Fresh Juice</span>
+                    <span class="menu-dots"></span>
+                    <span class="menu-price">Rs 130</span>
+                </div>
+
+            </div>
+
+
+            <!-- Sweet -->
+
+            <div class="menu-category">
+
+                <h3>Sweet Endings</h3>
+
+                <div class="menu-item">
+                    <span class="menu-item-name">Choco Brownie</span>
+                    <span class="menu-dots"></span>
+                    <span class="menu-price">Rs 160</span>
+                </div>
+
+                <div class="menu-item">
+                    <span class="menu-item-name">Cheesecake Slice</span>
+                    <span class="menu-dots"></span>
+                    <span class="menu-price">Rs 220</span>
+                </div>
+
+                <div class="menu-item">
+                    <span class="menu-item-name">Ice Cream Sundae</span>
+                    <span class="menu-dots"></span>
+                    <span class="menu-price">Rs 190</span>
+                </div>
+
+            </div>
+
+            <div class="receipt-bottom">
+                <strong>Thank you, come again!</strong>
+                <span>Prices in NPR · Subject to change</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= GALLERY ================= -->
+
+<section class="gallery" id="gallery">
+    <div class="container">
+        <div class="gallery-header" data-aos="fade-up">
+            <div>
+                <span class="eyebrow">Inside Good Vibes</span>
+                <h2>Moments worth<br>coming back for.</h2>
+            </div>
+            <p>Good food, familiar faces and little moments that make a place feel like your own. Take a look around Good Vibes Restro.</p>
+        </div>
+
+        <div class="gallery-note">A little look inside our world</div>
+
+        <div class="gallery-track" id="galleryTrack">
+            <button class="gallery-card" type="button" data-gallery-image="images/WhatsApp Image 2026-08-26 at 8.50.44 AM.jpeg" data-gallery-label="Vibe #01 · Chanauli" aria-label="View gallery photo 1">
+                <div class="gallery-frame-img">
+                    <img src="images/WhatsApp Image 2026-08-26 at 8.50.44 AM.jpeg" alt="Good Vibes Restro" loading="lazy">
+                </div>
+                <div class="gallery-frame-meta">
+                    <span>#01 · Good Vibes</span>
+                    <span class="gallery-expand-icon">↗</span>
+                </div>
+            </button>
+
+            <button class="gallery-card" type="button" data-gallery-image="images/WhatsApp Image 2026-08-26 at 8.50.45 AM (1).jpeg" data-gallery-label="Vibe #02 · Cozy Corner" aria-label="View gallery photo 2">
+                <div class="gallery-frame-img">
+                    <img src="images/WhatsApp Image 2026-08-26 at 8.50.45 AM (1).jpeg" alt="Good Vibes Restro" loading="lazy">
+                </div>
+                <div class="gallery-frame-meta">
+                    <span>#02 · Cozy Corner</span>
+                    <span class="gallery-expand-icon">↗</span>
+                </div>
+            </button>
+
+            <button class="gallery-card" type="button" data-gallery-image="images/WhatsApp Image 2026-08-26 at 8.50.45 AM (2).jpeg" data-gallery-label="Vibe #03 · Evening Chill" aria-label="View gallery photo 3">
+                <div class="gallery-frame-img">
+                    <img src="images/WhatsApp Image 2026-08-26 at 8.50.45 AM (2).jpeg" alt="Good Vibes Restro" loading="lazy">
+                </div>
+                <div class="gallery-frame-meta">
+                    <span>#03 · Evening Chill</span>
+                    <span class="gallery-expand-icon">↗</span>
+                </div>
+            </button>
+
+            <button class="gallery-card" type="button" data-gallery-image="images/WhatsApp Image 2026-08-26 at 8.50.45 AM.jpeg" data-gallery-label="Vibe #04 · Hangout Spot" aria-label="View gallery photo 4">
+                <div class="gallery-frame-img">
+                    <img src="images/WhatsApp Image 2026-08-26 at 8.50.45 AM.jpeg" alt="Good Vibes Restro" loading="lazy">
+                </div>
+                <div class="gallery-frame-meta">
+                    <span>#04 · Hangout Spot</span>
+                    <span class="gallery-expand-icon">↗</span>
+                </div>
+            </button>
+
+            <button class="gallery-card" type="button" data-gallery-image="images/WhatsApp Image 2026-08-26 at 8.53.58 AM.jpeg" data-gallery-label="Vibe #05 · Fresh Bites" aria-label="View gallery photo 5">
+                <div class="gallery-frame-img">
+                    <img src="images/WhatsApp Image 2026-08-26 at 8.53.58 AM.jpeg" alt="Good Vibes Restro" loading="lazy">
+                </div>
+                <div class="gallery-frame-meta">
+                    <span>#05 · Fresh Bites</span>
+                    <span class="gallery-expand-icon">↗</span>
+                </div>
+            </button>
+
+            <button class="gallery-card" type="button" data-gallery-image="images/1.jpeg" data-gallery-label="Vibe #06 · Good Company" aria-label="View gallery photo 6">
+                <div class="gallery-frame-img">
+                    <img src="images/1.jpeg" alt="Good Vibes Restro" loading="lazy">
+                </div>
+                <div class="gallery-frame-meta">
+                    <span>#06 · Good Company</span>
+                    <span class="gallery-expand-icon">↗</span>
+                </div>
+            </button>
+
+            <button class="gallery-card" type="button" data-gallery-image="images/2.jpeg" data-gallery-label="Vibe #07 · Warm Moments" aria-label="View gallery photo 7">
+                <div class="gallery-frame-img">
+                    <img src="images/2.jpeg" alt="Good Vibes Restro" loading="lazy">
+                </div>
+                <div class="gallery-frame-meta">
+                    <span>#07 · Warm Moments</span>
+                    <span class="gallery-expand-icon">↗</span>
+                </div>
+            </button>
+
+            <button class="gallery-card" type="button" data-gallery-image="images/3.jpeg" data-gallery-label="Vibe #08 · Table Stories" aria-label="View gallery photo 8">
+                <div class="gallery-frame-img">
+                    <img src="images/3.jpeg" alt="Good Vibes Restro" loading="lazy">
+                </div>
+                <div class="gallery-frame-meta">
+                    <span>#08 · Table Stories</span>
+                    <span class="gallery-expand-icon">↗</span>
+                </div>
+            </button>
+
+            <button class="gallery-card" type="button" data-gallery-image="images/6.jpeg" data-gallery-label="Vibe #09 · Chitwan Nights" aria-label="View gallery photo 9">
+                <div class="gallery-frame-img">
+                    <img src="images/6.jpeg" alt="Good Vibes Restro" loading="lazy">
+                </div>
+                <div class="gallery-frame-meta">
+                    <span>#09 · Chitwan Nights</span>
+                    <span class="gallery-expand-icon">↗</span>
+                </div>
+            </button>
+        </div>
+
+        <!-- Mobile Carousel Navigation -->
+        <div class="gallery-carousel-controls" aria-label="Gallery navigation">
+            <div class="carousel-dots" id="carouselDots"></div>
+            <div class="carousel-arrows">
+                <button type="button" class="carousel-arrow" id="galleryPrev" aria-label="Previous photo">←</button>
+                <button type="button" class="carousel-arrow" id="galleryNext" aria-label="Next photo">→</button>
+            </div>
+        </div>
+
+        <div class="gallery-footer">
+            <p>Made for good food, easy conversations and better moments.</p>
+            <span class="gallery-count">9 FRAMES / GOOD VIBES RESTRO</span>
+        </div>
+    </div>
+</section>
+
+<div class="gallery-lightbox" id="galleryLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close photo viewer">×</button>
+    <div class="lightbox-image-wrap">
+        <img id="lightboxImage" src="" alt="Enlarged Good Vibes Restro photo">
+    </div>
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+
+<!-- ================= VISIT ================= -->
+
+<section class="visit" id="visit">
+
+    <div class="container visit-grid">
+
+        <div data-aos="fade-right">
+
+            <span class="eyebrow">
+                Come visit
+            </span>
+
+            <h2>
+                Your table<br>
+                <span class="pop">is waiting.</span>
+            </h2>
+
+            <p class="visit-text">
+                Bring your friends, family or simply yourself.
+                Find us in Chanauli and enjoy a little good vibe
+                in your day.
+            </p>
+
+            <div class="visit-details">
+
+                <div class="detail">
+                    <span class="detail-label">Address</span>
+                    <span class="detail-value">
+                        Chanauli, Bharatpur, Chitwan, Nepal
+                    </span>
+                </div>
+
+                <div class="detail">
+                    <span class="detail-label">Phone</span>
+                    <span class="detail-value">
+                        +977 9855012824
+                    </span>
+                </div>
+
+                <div class="detail">
+                    <span class="detail-label">Hours</span>
+                    <span class="detail-value">
+                        Sun – Fri · 7:00 AM – 9:00 PM<br>
+                        Saturday · 8:00 AM – 9:00 PM
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="visit-right" data-aos="fade-left">
+
+            <h3>
+                Good food.<br>
+                Good people.<br>
+                Good memories.
+            </h3>
+
+            <p>
+                Questions, reservations or just want to say hello?
+                Give us a call.
+            </p>
+
+            <div class="visit-buttons">
+
+                <a href="tel:+9779855012824">
+                    Call Now
+                </a>
+
+                <a href="mailto:info@goodvibesrestro.com">
+                    Email Us
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="container footer-inner">
+
+        <a href="#" class="footer-logo">
+
+            <img src="images/logo.jpeg"
+                 alt="Good Vibes Restro">
+
+            <strong>
+                Good Vibes Restro
+            </strong>
+
+        </a>
+
+        <div class="footer-copy">
+            © 2026 Good Vibes Restro · Chanauli, Chitwan
+        </div>
+
+        <div class="footer-links">
+            <a href="#about">About</a>
+            <a href="#menu">Menu</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#visit">Contact</a>
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- Back to top -->
+
+<button class="top-btn" id="topBtn" aria-label="Back to top">
+    ↑
+</button>
+
+
+<!-- AOS -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+<script>
+
+AOS.init({
+    duration:850,
+    easing:"ease-out-cubic",
+    once:true,
+    offset:70
+});
+
+
+/* Navbar */
+
+const nav = document.getElementById("nav");
+
+window.addEventListener("scroll",()=>{
+    nav.classList.toggle("scrolled",window.scrollY > 25);
+});
+
+
+/* Mobile menu */
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click",()=>{
+
+    navLinks.classList.toggle("open");
+
+    menuBtn.textContent =
+        navLinks.classList.contains("open")
+        ? "✕"
+        : "☰";
+
+});
+
+navLinks.querySelectorAll("a").forEach(link=>{
+
+    link.addEventListener("click",()=>{
+
+        navLinks.classList.remove("open");
+
+        menuBtn.textContent="☰";
+
+    });
+
+});
+
+
+/* Back to top */
+
+const topBtn = document.getElementById("topBtn");
+
+window.addEventListener("scroll",()=>{
+
+    if(window.scrollY > 500){
+        topBtn.classList.add("show");
+    }else{
+        topBtn.classList.remove("show");
+    }
+
+});
+
+topBtn.addEventListener("click",()=>{
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+});
+
+
+/* Gallery lightbox */
+const galleryLightbox = document.getElementById("galleryLightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+const lightboxCaption = document.getElementById("lightboxCaption");
+const lightboxClose = document.getElementById("lightboxClose");
+let lastGalleryTrigger = null;
+
+function closeGalleryLightbox(){
+    galleryLightbox.classList.remove("open");
+    galleryLightbox.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    lightboxImage.src = "";
+    if(lastGalleryTrigger) lastGalleryTrigger.focus();
+}
+
+document.querySelectorAll(".gallery-card").forEach(card=>{
+    card.addEventListener("click",()=>{
+        lastGalleryTrigger = card;
+        lightboxImage.src = card.dataset.galleryImage;
+        lightboxCaption.textContent = card.dataset.galleryLabel || "Good Vibes Restro";
+        galleryLightbox.classList.add("open");
+        galleryLightbox.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        lightboxClose.focus();
+    });
+});
+
+lightboxClose.addEventListener("click", closeGalleryLightbox);
+galleryLightbox.addEventListener("click",event=>{
+    if(event.target === galleryLightbox) closeGalleryLightbox();
+});
+document.addEventListener("keydown",event=>{
+    if(event.key === "Escape" && galleryLightbox.classList.contains("open")){
+        closeGalleryLightbox();
+    }
+});
+
+
+/* Mobile Gallery Carousel Controls & Dots */
+const galleryTrack = document.getElementById("galleryTrack");
+const carouselDots = document.getElementById("carouselDots");
+const galleryPrev = document.getElementById("galleryPrev");
+const galleryNext = document.getElementById("galleryNext");
+const galleryCards = Array.from(document.querySelectorAll(".gallery-card"));
+
+if (galleryTrack && carouselDots && galleryCards.length) {
+    galleryCards.forEach((_, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "carousel-dot" + (idx === 0 ? " active" : "");
+        dot.setAttribute("aria-label", `Go to photo ${idx + 1}`);
+        dot.addEventListener("click", () => {
+            galleryCards[idx].scrollIntoView({
+                behavior: "smooth",
+                block: "nearest",
+                inline: "center"
+            });
+        });
+        carouselDots.appendChild(dot);
+    });
+
+    const dots = Array.from(carouselDots.querySelectorAll(".carousel-dot"));
+
+    const updateActiveDot = () => {
+        const trackCenter = galleryTrack.scrollLeft + galleryTrack.offsetWidth / 2;
+        let closestIdx = 0;
+        let minDistance = Infinity;
+
+        galleryCards.forEach((card, idx) => {
+            const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+            const distance = Math.abs(trackCenter - cardCenter);
+            if (distance < minDistance) {
+                minDistance = distance;
+                closestIdx = idx;
+            }
+        });
+
+        dots.forEach((dot, idx) => {
+            dot.classList.toggle("active", idx === closestIdx);
+        });
+    };
+
+    galleryTrack.addEventListener("scroll", updateActiveDot, { passive: true });
+
+    galleryPrev.addEventListener("click", () => {
+        const step = galleryCards[0].offsetWidth + 18;
+        galleryTrack.scrollBy({ left: -step, behavior: "smooth" });
+    });
+
+    galleryNext.addEventListener("click", () => {
+        const step = galleryCards[0].offsetWidth + 18;
+        galleryTrack.scrollBy({ left: step, behavior: "smooth" });
+    });
+}
+
+
+/* Subtle hero blob tilt on mouse move */
+
+const heroBlob = document.querySelector(".hero-blob img");
+
+if(window.matchMedia("(hover:hover)").matches && heroBlob){
+
+    document.querySelector(".hero-image-wrap")
+    .addEventListener("mousemove",(e)=>{
+
+        const box =
+            e.currentTarget.getBoundingClientRect();
+
+        const x =
+            (e.clientX-box.left)/box.width-.5;
+
+        const y =
+            (e.clientY-box.top)/box.height-.5;
+
+        heroBlob.style.transform =
+            `scale(1.04) translate(${x*6}px,${y*6}px)`;
+
+    });
+
+    document.querySelector(".hero-image-wrap")
+    .addEventListener("mouseleave",()=>{
+
+        heroBlob.style.transform="scale(1)";
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
